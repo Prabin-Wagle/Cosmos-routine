@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Cosmos Routine</string>
+    <string name="widget_name">Class Routine</string>
+    <string name="widget_description">Live NOW and NEXT class tracker with today\'s Computer AB Semester 3 schedule.</string>
+    <string name="cd_refresh_widget">Refresh class schedule</string>
+    <string name="cd_group_selector">Select practical group</string>
+    <string name="cd_add_widget">Pin routine widget to home screen</string>
+    <string name="holiday_title">Holiday</string>
+    <string name="holiday_subtitle">No classes today • Weekend break</string>
+    <string name="label_now">NOW</string>
+    <string name="label_next">NEXT</string>
+    <string name="label_today_schedule">Today\'s Classes</string>
+</resources>

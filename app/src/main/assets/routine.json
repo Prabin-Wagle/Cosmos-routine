@@ -1,0 +1,74 @@
+{
+  "college": "Cosmos College",
+  "semester": "Semester 3",
+  "room": "Computer AB",
+  "effectiveFrom": "2nd Mangsir 2083",
+  "timezone": "Asia/Kathmandu",
+  "subjects": {
+    "DL": "Digital Logic",
+    "CAL II": "Calculus II",
+    "CG": "Computer Graphics",
+    "DBMS": "DBMS",
+    "OS": "Operating Systems",
+    "AJ": "Advanced Java",
+    "Sports": "Sports"
+  },
+  "days": [
+    {
+      "dayOfWeek": "MONDAY",
+      "slots": [
+        { "startTime": "07:00", "endTime": "08:30", "subjectCode": "DL", "teacher": "GD", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "08:30", "endTime": "10:00", "subjectCode": "CAL II", "teacher": "BBT", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "10:45", "endTime": "12:15", "subjectCode": "AJ", "teacher": "RM", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "12:15", "endTime": "13:45", "subjectCode": "OS", "teacher": "NT", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "14:00", "endTime": "15:30", "subjectCode": "DL", "teacher": "GD", "type": "PRACTICAL", "group": "A" },
+        { "startTime": "14:00", "endTime": "15:30", "subjectCode": "Sports", "teacher": "", "type": "ACTIVITY", "group": "B" }
+      ]
+    },
+    {
+      "dayOfWeek": "TUESDAY",
+      "slots": [
+        { "startTime": "07:00", "endTime": "08:30", "subjectCode": "CG", "teacher": "PKJ", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "08:30", "endTime": "10:00", "subjectCode": "CAL II", "teacher": "KG", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "10:45", "endTime": "12:15", "subjectCode": "DL", "teacher": "GD", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "12:15", "endTime": "13:45", "subjectCode": "Sports", "teacher": "", "type": "ACTIVITY", "group": "A" },
+        { "startTime": "12:15", "endTime": "13:45", "subjectCode": "DBMS", "teacher": "Dr. RGA", "type": "PRACTICAL", "group": "B" },
+        { "startTime": "14:00", "endTime": "15:30", "subjectCode": "DBMS", "teacher": "Dr. RGA", "type": "PRACTICAL", "group": "A" },
+        { "startTime": "14:00", "endTime": "15:30", "subjectCode": "CG", "teacher": "PKJ", "type": "PRACTICAL", "group": "B" }
+      ]
+    },
+    {
+      "dayOfWeek": "WEDNESDAY",
+      "slots": [
+        { "startTime": "07:00", "endTime": "08:30", "subjectCode": "CAL II", "teacher": "MB", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "08:30", "endTime": "10:00", "subjectCode": "DBMS", "teacher": "Dr. RGA", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "10:45", "endTime": "12:15", "subjectCode": "OS", "teacher": "NT", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "12:15", "endTime": "13:45", "subjectCode": "AJ", "teacher": "RM", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "14:00", "endTime": "15:30", "subjectCode": "CG", "teacher": "PKJ", "type": "PRACTICAL", "group": "A" },
+        { "startTime": "14:00", "endTime": "15:30", "subjectCode": "DL", "teacher": "GD", "type": "PRACTICAL", "group": "B" }
+      ]
+    },
+    {
+      "dayOfWeek": "THURSDAY",
+      "slots": [
+        { "startTime": "07:00", "endTime": "08:30", "subjectCode": "CG", "teacher": "PKJ", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "08:30", "endTime": "10:00", "subjectCode": "CAL II", "teacher": "MB", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "10:45", "endTime": "12:15", "subjectCode": "AJ", "teacher": "RM", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "12:15", "endTime": "13:45", "subjectCode": "OS", "teacher": "NT", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "14:00", "endTime": "15:30", "subjectCode": "DBMS", "teacher": "Dr. RGA", "type": "LECTURE", "group": "ALL" }
+      ]
+    },
+    {
+      "dayOfWeek": "FRIDAY",
+      "slots": [
+        { "startTime": "07:00", "endTime": "08:30", "subjectCode": "CG", "teacher": "PKJ", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "08:30", "endTime": "10:00", "subjectCode": "DBMS", "teacher": "Dr. RGA", "type": "LECTURE", "group": "ALL" },
+        { "startTime": "10:45", "endTime": "12:15", "subjectCode": "OS", "teacher": "NT", "type": "PRACTICAL", "group": "A" },
+        { "startTime": "10:45", "endTime": "12:15", "subjectCode": "AJ", "teacher": "RM", "type": "PRACTICAL", "group": "B" },
+        { "startTime": "12:15", "endTime": "13:45", "subjectCode": "AJ", "teacher": "RM", "type": "PRACTICAL", "group": "A" },
+        { "startTime": "12:15", "endTime": "13:45", "subjectCode": "OS", "teacher": "NT", "type": "PRACTICAL", "group": "B" },
+        { "startTime": "14:00", "endTime": "15:30", "subjectCode": "DL", "teacher": "GD", "type": "LECTURE", "group": "ALL" }
+      ]
+    }
+  ]
+}
