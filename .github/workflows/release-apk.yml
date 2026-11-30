@@ -49,17 +49,23 @@ jobs:
         with:
           gradle-version: '9.3.1'
 
-      - name: Restore debug keystore
+      - name: Restore or create debug keystore
         run: |
           if [ ! -f debug.keystore ] && [ -f debug.keystore.base64 ]; then
-            base64 -d debug.keystore.base64 > debug.keystore
+            base64 -d debug.keystore.base64 > debug.keystore || rm -f debug.keystore
+          fi
+          if ! keytool -list -keystore debug.keystore -storepass android >/dev/null 2>&1; then
+            rm -f debug.keystore
+            keytool -genkeypair -v -keystore debug.keystore -storepass android \
+              -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 \
+              -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           fi
 
-      - name: Run unit tests
-        run: gradle :app:testDebugUnitTest --tests com.example.RoutineCalculatorTest --no-daemon
-
-      - name: Build Debug APK
-        run: gradle :app:assembleDebug --no-daemon
+      - name: Run unit tests and build Debug APK
+        run: |
+          gradle :app:testDebugUnitTest --tests com.example.RoutineCalculatorTest :app:assembleDebug \
+            --no-daemon --no-configuration-cache --max-workers=2 --stacktrace \
+            -Dorg.gradle.jvmargs="-Xmx3g -Dfile.encoding=UTF-8"
 
       - name: Build Signed Release APK (when keystore secrets are configured)
         env:
@@ -70,7 +76,8 @@ jobs:
         run: |
           if [ -n "$UPLOAD_KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
             echo "$UPLOAD_KEYSTORE_BASE64" | base64 -d > my-upload-key.jks
-            gradle :app:assembleRelease --no-daemon
+            gradle :app:assembleRelease --no-daemon --no-configuration-cache --max-workers=2 --stacktrace \
+              -Dorg.gradle.jvmargs="-Xmx3g -Dfile.encoding=UTF-8"
             rm -f my-upload-key.jks
           else
             echo "Skipping signed release APK (no upload keystore secrets configured)."
