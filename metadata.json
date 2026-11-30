@@ -2,5 +2,4 @@
   "name": "Cosmos Routine",
   "description": "Class timetable and Jetpack Glance home screen widget for Computer AB Semester 3 at Cosmos College with live NOW/NEXT tracking and Group A/B filtering.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
