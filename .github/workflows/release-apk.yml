@@ -56,15 +56,19 @@ jobs:
         run: gradle :app:assembleDebug --no-daemon
 
       - name: Build Signed Release APK (when keystore secrets are configured)
-        if: ${{ secrets.UPLOAD_KEYSTORE_BASE64 != '' && secrets.STORE_PASSWORD != '' && secrets.KEY_PASSWORD != '' }}
         env:
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
         run: |
-          echo "${{ secrets.UPLOAD_KEYSTORE_BASE64 }}" | base64 -d > my-upload-key.jks
-          gradle :app:assembleRelease --no-daemon
-          rm -f my-upload-key.jks
+          if [ -n "$UPLOAD_KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$UPLOAD_KEYSTORE_BASE64" | base64 -d > my-upload-key.jks
+            gradle :app:assembleRelease --no-daemon
+            rm -f my-upload-key.jks
+          else
+            echo "Skipping signed release APK (no upload keystore secrets configured)."
+          fi
 
       - name: Prepare APK release assets
         run: |
